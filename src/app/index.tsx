@@ -9,9 +9,7 @@ const PICTURE_HEIGHT = 2048;
 
 // x and y are where the feet touch the ground. ratio is width divided by height.
 const characters = [
-  { name: 'An owl in a tree', source: require('@/assets/images/owl.png'), x: 292, y: 700, height: 118, ratio: 0.6, flip: false },
   { name: 'A young deer', source: require('@/assets/images/deer.png'), x: 955, y: 1172, height: 165, ratio: 0.994, flip: true },
-  { name: 'A fox on a mossy rock', source: require('@/assets/images/fox.png'), x: 905, y: 1228, height: 108, ratio: 1.045, flip: true },
   { name: 'A young woman sitting under the tree', source: require('@/assets/images/girl_sitting.png'), x: 285, y: 1262, height: 226, ratio: 0.848, flip: false },
   { name: 'A white rabbit', source: require('@/assets/images/rabbit_white.png'), x: 300, y: 1452, height: 112, ratio: 1.199, flip: false },
   { name: 'A brown rabbit eating grass', source: require('@/assets/images/rabbit_grazing.png'), x: 965, y: 1552, height: 120, ratio: 1.481, flip: false },
