@@ -6,11 +6,13 @@ Instead of a menu, you open the app to a misty forest, where a young woman sits 
 
 ## Where it is today
 
-This is an early version. It has the forest home screen, with labels for screen readers.
+This is an early version. You can guide her through the forest to a cabin, a stream and a garden. In the cabin you can say how you feel and write in a journal that stays on your phone.
+
+When things get hard, one tap on "Calm me now" starts slow guided breathing. It uses big words, a light that grows and fades, and gentle vibration, so you can follow it without seeing or hearing the screen.
 
 ## What comes next
 
-Next come her walking to a cabin, a stream and a garden, a private journal, and guided breathing.
+Next come letting a thought float away on the stream, and a garden that grows as you visit.
 
 ## Run it
 

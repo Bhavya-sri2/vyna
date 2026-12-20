@@ -116,7 +116,10 @@ export default function ForestScreen() {
       </View>
 
       <Text style={[styles.title, { top: insets.top + 12 }]}>VYNA</Text>
-      <Text style={[styles.question, { bottom: insets.bottom + 32 }]}>{message}</Text>
+      <Text style={[styles.question, { bottom: insets.bottom + 88 }]}>{message}</Text>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/calm')} style={[styles.calm, { bottom: insets.bottom + 18 }]}>
+        <Text style={styles.calmText}>Calm me now</Text>
+      </Pressable>
     </View>
   );
 }
@@ -127,5 +130,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#0f150b', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   title: { position: 'absolute', left: 20, color: '#eef2ea', fontSize: 30, letterSpacing: 5, ...shadow },
   light: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#fff3cf', boxShadow: '0 0 14px 6px rgba(255, 224, 154, 0.75)' },
+  calm: { position: 'absolute', minHeight: 54, justifyContent: 'center', paddingHorizontal: 30, borderRadius: 27, backgroundColor: '#eef2ea' },
+  calmText: { color: '#18210f', fontSize: 18, fontWeight: '600' },
   question: { position: 'absolute', color: '#eef2ea', fontSize: 20, fontWeight: '600', textAlign: 'center', ...shadow },
 });

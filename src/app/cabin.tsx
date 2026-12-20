@@ -59,6 +59,10 @@ export default function CabinScreen() {
         <Animated.View pointerEvents="none" style={[styles.candle, { left: 830 * scale, top: 1375 * scale }, fire]} />
       </View>
 
+      <Pressable accessibilityRole="button" onPress={() => router.push('/calm')} style={[styles.calm, { top: insets.top + 4 }]}>
+        <Text style={styles.leaveText}>Calm me now</Text>
+      </Pressable>
+
       <View style={[styles.words, { paddingBottom: insets.bottom + 16 }]}>
         <Text accessibilityRole="header" style={styles.question}>How are you today?</Text>
         {reply && <Text style={styles.reply}>{reply}</Text>}
@@ -102,6 +106,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#120b06', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   fire: { position: 'absolute', width: 4, height: 4, borderRadius: 2, boxShadow: '0 0 90px 55px rgba(255, 150, 50, 0.4)' },
   candle: { position: 'absolute', width: 2, height: 2, borderRadius: 1, boxShadow: '0 0 34px 16px rgba(255, 180, 90, 0.45)' },
+  calm: { position: 'absolute', right: 4, minHeight: 48, justifyContent: 'center', paddingHorizontal: 16 },
   words: {
     position: 'absolute',
     left: 0,
