@@ -5,6 +5,8 @@ import { AccessibilityInfo, Pressable, StyleSheet, Text, useWindowDimensions, Vi
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { loadFeeling, saveFeeling } from '@/lib/journal';
+
 const PICTURE_WIDTH = 1152;
 const PICTURE_HEIGHT = 2048;
 
@@ -21,6 +23,11 @@ export default function CabinScreen() {
   const [chosen, setChosen] = useState<string | null>(null);
   const scale = Math.max(screen.width / PICTURE_WIDTH, screen.height / PICTURE_HEIGHT);
   const reply = feelings.find((f) => f.name === chosen)?.reply;
+
+  // Remember today's answer if the person has already been here.
+  useEffect(() => {
+    loadFeeling().then((saved) => setChosen((now) => now ?? saved)).catch(() => {});
+  }, []);
 
   // The glow of the fire goes up and down, a little unevenly, like a real one.
   const glow = useSharedValue(0.6);
@@ -67,6 +74,7 @@ export default function CabinScreen() {
                 accessibilityState={{ selected: chosen === f.name }}
                 onPress={() => {
                   setChosen(f.name);
+                  saveFeeling(f.name).catch(() => {});
                   AccessibilityInfo.announceForAccessibility(f.reply);
                 }}
                 style={styles.feeling}>
@@ -77,9 +85,14 @@ export default function CabinScreen() {
           })}
         </View>
 
-        <Pressable accessibilityRole="button" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.leave}>
-          <Text style={styles.leaveText}>Step outside</Text>
-        </Pressable>
+        <View style={styles.links}>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/journal')} style={styles.leave}>
+            <Text style={[styles.leaveText, styles.write]}>Write it down</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.leave}>
+            <Text style={styles.leaveText}>Step outside</Text>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -106,6 +119,8 @@ const styles = StyleSheet.create({
   feeling: { flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
   feelingName: { fontSize: 18, fontWeight: '600', textAlign: 'center' },
   feelingLike: { fontSize: 14, marginTop: 3, textAlign: 'center' },
+  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  write: { color: '#e9c46a' },
   leave: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 20, marginTop: 4 },
   leaveText: { color: '#eef2ea', fontSize: 17, fontWeight: '600' },
 });
